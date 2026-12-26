@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="심동현의 C# 개발 포트폴리오. WinForms 단속 솔루션, WPF 키오스크, 병원 대기자 안내 화면 등 실무 프로젝트를 소개합니다.">
+  <title>심동현 · C# 개발 포트폴리오</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f8f4;
+      --hero: #e9ede6;
+      --white: #fff;
+      --ink: #1a211d;
+      --muted: #4c5950;
+      --dark: #17201c;
+      --line: #d6ded5;
+      --mint: #bcdfab;
+      --green: #31573e;
+      --gutter: clamp(1.25rem, 5.6vw, 5.5rem);
+      font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-size: 1rem; line-height: 1.65; word-break: keep-all; }
+    a { color: inherit; text-underline-offset: .2em; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    h1, h2, h3, h4 { margin: 0; line-height: 1.25; letter-spacing: -.045em; }
+    p { margin: 0; }
+    dd { margin: 0; }
+    img { display: block; max-inline-size: 100%; height: auto; }
+    .wrap { width: min(100% - 2 * var(--gutter), 76rem); margin-inline: auto; }
+
+    .top {
+      background: linear-gradient(90deg, var(--hero) 61%, var(--dark) 61%);
+      border-bottom: 1px solid #6a776635;
+    }
+    .top .wrap {
+      min-height: 5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem 1.5rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .75rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      display: grid;
+      width: 2.45rem;
+      aspect-ratio: 1;
+      place-items: center;
+      background: var(--ink);
+      color: var(--mint);
+      border: 1px solid #637166;
+      border-radius: .35rem;
+      font: 600 .8rem/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: -.045em;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .25rem clamp(.75rem, 2.2vw, 2rem);
+      color: #f1f5ef;
+      font-size: .88rem;
+      font-weight: 700;
+    }
+    .nav a { padding-block: .45rem; text-decoration: none; }
+    .nav a:hover, .footer a:hover { color: var(--mint); text-decoration: underline; }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: var(--hero);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--dark);
+      clip-path: polygon(61% 0, 100% 0, 100% 100%, 51% 100%);
+    }
+    .hero-inner {
+      min-height: clamp(32rem, 48vw, 42rem);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .76fr);
+      align-items: center;
+      gap: clamp(3rem, 9vw, 9rem);
+      padding-block: clamp(3.5rem, 8vw, 7rem);
+    }
+    .hero-copy { max-width: 35rem; }
+    .hero h1 { font-size: clamp(4rem, 8vw, 7.75rem); font-weight: 850; line-height: 1.03; }
+    .role {
+      margin-top: 1.4rem;
+      color: var(--ink);
+      font-size: clamp(1.18rem, 1.85vw, 1.65rem);
+      font-weight: 780;
+      letter-spacing: -.04em;
+      line-height: 1.4;
+    }
+    .intro { margin-top: 1.15rem; max-width: 34rem; color: var(--muted); }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.4rem; margin-top: 2rem; }
+    .action, .text-link { display: inline-flex; align-items: center; gap: .6rem; font-weight: 760; }
+    .action {
+      min-height: 3rem;
+      padding: .55rem 1.05rem;
+      background: var(--mint);
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      border-radius: .32rem;
+      text-decoration: none;
+    }
+    .action:hover { background: #d5ebc9; }
+    .text-link:hover { color: var(--green); }
+    .portrait-frame {
+      position: relative;
+      justify-self: center;
+      width: min(100%, 19.75rem);
+      margin: 0;
+      padding: .6rem;
+      border: 1px solid #758479;
+      isolation: isolate;
+    }
+    .portrait-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      transform: translate(.8rem, .8rem);
+      border-right: 1px solid var(--mint);
+      border-bottom: 1px solid var(--mint);
+    }
+    .portrait { width: 100%; background: #dce3da; }
+
+    .section { padding-block: clamp(3.25rem, 7vw, 6.25rem); }
+    .section h2 { font-size: clamp(2rem, 4.1vw, 3.65rem); font-weight: 830; }
+    .section > .wrap > h2 { margin-bottom: clamp(1.5rem, 4vw, 2.7rem); }
+    .skills-section { background: var(--white); border-block: 1px solid var(--line); }
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin: 0;
+      padding: clamp(1rem, 3vw, 2rem) 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+    }
+    .skill-list li {
+      padding: .45rem .875rem;
+      border: 1px solid #d4d6d8;
+      background: #f0f1f3;
+      font-size: clamp(1rem, 1.5vw, 1.125rem);
+      font-weight: 600;
+    }
+
+    .timeline { margin: 0; padding: 0; list-style: none; }
+    .company {
+      display: grid;
+      grid-template-columns: minmax(10rem, .56fr) minmax(0, 2fr);
+      gap: 1.4rem clamp(1.5rem, 5vw, 3.75rem);
+      padding-top: 1.65rem;
+      border-top: 1px solid #a6b1a7;
+    }
+    .company + .company { margin-top: clamp(2.5rem, 6vw, 4rem); }
+    .company-heading h3 { margin-block: .45rem; font-size: clamp(1.5rem, 3.25vw, 2.25rem); }
+    .meta { color: var(--green); font-size: .84rem; font-weight: 720; font-variant-numeric: tabular-nums; }
+    .lede { color: var(--muted); }
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; align-items: start; }
+    .project, .repository-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 13rem;
+      padding: clamp(1rem, 2.5vw, 1.5rem);
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: .35rem;
+    }
+    .project:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: auto; }
+    .project h4 { margin-block: .55rem .7rem; font-size: clamp(1.18rem, 2.2vw, 1.52rem); }
+    .project .lede, .project-body { max-width: 64ch; font-size: .94rem; }
+    .project details { margin-top: auto; padding-top: .85rem; }
+    .project summary {
+      display: flex;
+      min-height: 2.55rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: .7rem;
+      border-top: 1px solid var(--line);
+      color: #365642;
+      cursor: pointer;
+      list-style: none;
+      font-size: .88rem;
+      font-weight: 760;
+    }
+    .project summary::-webkit-details-marker { display: none; }
+    .project summary::after { content: ""; width: .48rem; height: .48rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+    .project details[open] summary::after { transform: rotate(225deg); }
+    .project summary:hover { color: var(--ink); }
+    .project-body { padding-top: .3rem; }
+    .detail + .detail, .flow + .detail { margin-top: .85rem; }
+    .detail strong { display: block; margin-bottom: .15rem; color: var(--ink); }
+    .flow { padding-left: 1.3rem; margin: 0; }
+    .flow li + li { margin-top: .32rem; }
+    code { padding: .05em .24em; border-radius: .18rem; background: #edf2e9; overflow-wrap: anywhere; }
+
+    .repositories { background: var(--white); border-top: 1px solid var(--line); }
+    .repository-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+    .repository-card h3 { margin-block: .55rem .7rem; font-size: clamp(1.15rem, 2.1vw, 1.5rem); overflow-wrap: anywhere; }
+    .repository-card .lede { margin-bottom: 1rem; font-size: .94rem; }
+    .repository-feature {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(1rem, 4vw, 3rem);
+      padding: clamp(1rem, 3.5vw, 2.5rem);
+      background: #f2f5ef;
+    }
+    .repository-feature h3 { font-size: clamp(1.65rem, 3.25vw, 2.65rem); }
+    .repository-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem 1rem;
+      margin-top: auto;
+      padding-top: .75rem;
+      border-top: 1px solid var(--line);
+      color: var(--green);
+      font-size: .88rem;
+      font-weight: 760;
+    }
+    .repository-links a:hover { color: var(--ink); }
+    .architecture {
+      margin: 0;
+      padding: clamp(.9rem, 2.5vw, 1.5rem);
+      border: 1px solid var(--line);
+      border-radius: .35rem;
+      background: var(--white);
+    }
+    .architecture figcaption { margin-bottom: .75rem; font-size: .95rem; font-weight: 780; }
+    .architecture-flow { display: grid; gap: .45rem; margin: 0; padding: 0; list-style: none; }
+    .architecture-flow li { padding: .42rem .65rem; border-left: 2px solid #729776; background: #f2f5ef; }
+    .architecture-flow strong, .architecture-flow span { display: block; }
+    .architecture-flow strong { font-size: .89rem; }
+    .architecture-flow span { color: var(--muted); font-size: .82rem; }
+    .work-source { margin-top: .25rem; color: var(--green); font-size: .85rem; }
+    .work-source a { font-weight: 720; }
+
+    .contact { background: var(--dark); color: #f1f5ef; }
+    .contact .wrap { display: grid; grid-template-columns: minmax(8rem, .56fr) minmax(0, 2fr); align-items: baseline; gap: 1.1rem clamp(1.5rem, 5vw, 3.75rem); }
+    .contact > .wrap > h2 { margin: 0; }
+    .contacts { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 1rem; }
+    .contacts div { min-width: 0; padding-top: .75rem; border-top: 1px solid #64746a; }
+    .contacts dt { color: #c3cfc5; font-size: .86rem; }
+    .contacts a { display: inline-block; margin-top: .25rem; color: var(--mint); font-size: clamp(.95rem, 1.7vw, 1.22rem); font-weight: 700; overflow-wrap: anywhere; }
+    .footer { padding-block: 1.15rem; background: var(--dark); border-top: 1px solid #57665d; color: #c3cfc5; font-size: .86rem; }
+    .footer .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; }
+
+    @media (max-width: 56rem) {
+      .top { background: var(--dark); color: #f1f5ef; }
+      .hero-inner { gap: clamp(2rem, 5vw, 4rem); }
+      .hero::before { clip-path: polygon(64% 0, 100% 0, 100% 100%, 53% 100%); }
+      .company { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 40rem) {
+      .top .wrap { min-height: 4rem; }
+      .brand { gap: .45rem; }
+      .brand-mark { width: 2rem; }
+      .nav { gap: .15rem .65rem; font-size: .81rem; }
+      .hero::before { clip-path: polygon(0 calc(100% - 13.3rem), 100% calc(100% - 16.1rem), 100% 100%, 0 100%); }
+      .hero-inner { grid-template-columns: minmax(0, 1fr); padding-block: 3.15rem 2.5rem; }
+      .hero h1 { font-size: clamp(3.65rem, 13vw, 5.25rem); }
+      .hero-copy { max-width: 32rem; }
+      .role { margin-top: .85rem; }
+      .intro { margin-top: .85rem; }
+      .hero-actions { margin-top: 1.4rem; }
+      .portrait-frame { width: min(100% - 1.5rem, 12.5rem); }
+      .project-grid, .repository-grid, .contact .wrap, .contacts { grid-template-columns: minmax(0, 1fr); }
+      .project, .repository-card { min-height: auto; }
+      .repository-feature { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media print {
+      :root { --paper: #fff; --hero: #fff; --white: #fff; --ink: #171717; --muted: #303030; --line: #aaa; --green: #303030; }
+      body { font-size: 10pt; line-height: 1.48; }
+      .top, .hero::before, .hero-actions, .project summary, .footer { display: none; }
+      .wrap { width: 100%; }
+      .hero-inner { min-height: auto; display: grid; grid-template-columns: 1fr 5rem; gap: 1rem; padding-block: .35rem 1rem; }
+      .hero h1 { font-size: 29pt; }
+      .role { margin-top: .3rem; font-size: 13pt; }
+      .intro { margin-top: .35rem; }
+      .portrait-frame { width: 100%; padding: 0; border: 0; }
+      .portrait-frame::after { display: none; }
+      .section { padding-block: .85rem; }
+      .section h2 { font-size: 20pt; }
+      .section > .wrap > h2 { margin-bottom: .55rem; }
+      .skill-list { gap: .25rem; padding-top: .4rem; }
+      .skill-list li { padding: .1rem .35rem; font-size: inherit; }
+      .company, .project-grid { display: block; }
+      .company { padding-top: .4rem; }
+      .company + .company { margin-top: .8rem; }
+      .company-heading { break-after: avoid; }
+      .project, .project:last-child:nth-child(odd) { min-height: 0; display: block; padding: .5rem 0; border: 0; }
+      .project h4 { margin-block: .3rem; font-size: 12pt; }
+      .project details { padding-top: .3rem; }
+      .project details::details-content { content-visibility: visible; display: block; }
+      .project .lede, .project-body { max-width: none; font-size: inherit; }
+      .project-body { padding-top: 0; }
+      h2, h3, h4 { break-after: avoid; }
+      .detail { break-inside: avoid; }
+      .repository-card { min-height: 0; padding: .35rem; break-inside: avoid; }
+      .repository-feature { gap: .65rem; }
+      .architecture { padding: .4rem; }
+      .contact { background: #fff; color: var(--ink); }
+      .contact .wrap { display: block; }
+      .contacts { margin-top: .5rem; }
+      .contacts dt, .contacts a { color: var(--ink); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Layout inspiration: Portfolio - Tomasz Gajda (Figma Community). -->
+  <header class="top" id="top">
+    <div class="wrap">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">DH</span>심동현</a>
+      <nav class="nav" aria-label="페이지 메뉴">
+        <a href="#skills">기술 스택</a>
+        <a href="#career">프로젝트</a>
+        <a href="#repositories">개인 프로젝트</a>
+        <a href="#contact">연락처</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="intro">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <h1 id="intro">심동현</h1>
+          <p class="role">장비와 데이터를 연결하는 C# Windows 앱 개발자</p>
+          <p class="intro">새눈에서는 WinForms 기반 주정차 단속 프로그램의 반복 SQL을 없애고 통계를 미리 집계하도록 바꿨습니다. 이후 엠디소프트에서 WPF 기반 병원 키오스크와 대기자 안내 화면을 개발하고, 링크패드 연동에 필요한 입력 확인 도구를 만들었습니다.</p>
+          <div class="hero-actions">
+            <a class="action" href="#career">실무 프로젝트 보기 <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="mailto:idphilip22@naver.com">이메일 보내기</a>
+          </div>
+        </div>
+        <figure class="portrait-frame">
+          <img class="portrait" src="data:image/jpeg;base64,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" alt="심동현 증명사진" width="354" height="472">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section skills-section" id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <h2 id="skills-title">기술 스택</h2>
+        <ul class="skill-list" role="list">
+          <li>SQL</li>
+          <li>C#</li>
+          <li>Restful API</li>
+          <li>WinForm</li>
+          <li>WPF</li>
+          <li>PostgreSQL</li>
+          <li>Git</li>
+          <li>GitLab</li>
+          <li>MSSQL</li>
+          <li>Javascript</li>
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>VSCode</li>
+          <li>ASP.NET CORE</li>
+          <li>DevExpress</li>
+          <li>소켓통신</li>
+          <li>WebView2</li>
+          <li>OpenCV</li>
+          <li>RS232C</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="career" aria-labelledby="career-title">
+      <div class="wrap">
+        <h2 id="career-title">실무 프로젝트</h2>
+        <ol class="timeline" role="list">
+          <li class="company">
+            <div class="company-heading">
+              <p class="meta"><time datetime="2023-09">2023.09</time> ~ <time datetime="2025-08">2025.08</time></p>
+              <h3>새눈</h3>
+              <p class="lede">C# WinForms 클라이언트 및 운영 유틸리티 개발</p>
+            </div>
+            <div class="project-grid">
+              <article class="project">
+                <p class="meta">불법주정차 단속 솔루션 · C# / WinForms / PostgreSQL</p>
+                <h4>단속 화면의 반복 SQL 제거와 통계 사전 집계</h4>
+                <p class="lede">단속 내역을 조회하는 WinForms 클라이언트와 운영 유틸리티를 개발했습니다. 단속 목록을 불러와 그리드에 표시하는 과정과, 누적된 데이터에서 통계를 조회하는 과정에서 각각 처리 방식을 개선했습니다.</p>
+                <details>
+                  <summary>구현 상세</summary>
+                  <div class="project-body">
+                    <div class="detail">
+                      <strong>단속 목록의 데이터 조회</strong>
+                      <p>기존에는 단속 목록을 한 번 조회한 뒤 C#의 <code>foreach</code>로 결과를 한 행씩 처리했습니다. 이때 화면에 표시할 값을 채우기 위해 반복문 안에서 SQL을 실행해, 목록의 행이 늘어날수록 DB를 다시 조회하는 횟수도 늘었습니다. 화면에 필요한 값을 최초 쿼리에서 함께 가져오도록 SQL을 수정하고 반복문 안의 추가 조회를 제거했습니다.</p>
+                    </div>
+                    <div class="detail">
+                      <strong>WinForms 그리드 표시 방식</strong>
+                      <p>조회 결과를 그리드에 직접 붙이던 코드를 변경해, 먼저 <code>DataTable</code>에 담고 해당 테이블을 그리드의 데이터 소스로 연결했습니다. 쿼리와 그리드 바인딩을 변경한 뒤 단속 목록을 화면에 표시하는 속도가 빨라졌습니다.</p>
+                    </div>
+                    <div class="detail">
+                      <strong>별도 통계 테이블에 집계값 저장</strong>
+                      <p>단속 데이터가 누적되면서 통계 조회도 느려졌습니다. 통계 화면의 조회 조건이 정해져 있어 지역별 등 필요한 기준으로 집계한 값을 별도 테이블에 저장할 수 있었습니다. 24시간 실행되는 유틸리티가 단속 데이터를 읽어 집계값을 갱신하도록 구현하고, 통계 화면의 조회 대상은 집계 테이블로 변경했습니다. 사용자가 통계를 열면 미리 계산된 값을 바로 조회할 수 있게 됐습니다.</p>
+                    </div>
+                  </div>
+                </details>
+              </article>
+              <article class="project">
+                <p class="meta">불법주정차 단속 솔루션 · C# / WinForms / PostgreSQL</p>
+                <h4>단속 사진 자동 모자이크 유틸리티</h4>
+                <p class="lede">단속 사진이 들어오면 차량 번호판과 얼굴을 가린 처리본을 만들고, 단속 클라이언트에서 원본과 처리본을 확인할 수 있도록 연결했습니다.</p>
+                <details>
+                  <summary>구현 상세</summary>
+                  <div class="project-body">
+                    <ol class="flow">
+                      <li>24시간 실행되는 C# 유틸리티가 단속 사진 유입 폴더를 감시합니다.</li>
+                      <li>새 사진이 들어오면 기존 모자이크 DLL을 호출하고 처리본을 저장합니다.</li>
+                      <li>DB에 원본과 처리본의 파일명을 기록합니다. WinForms 클라이언트는 이 파일명으로 두 사진을 불러와 표시합니다.</li>
+                    </ol>
+                    <div class="detail">
+                      <strong>담당 범위</strong>
+                      <p>모자이크 처리는 다른 개발자가 만든 기존 DLL을 사용했습니다. 폴더 감시, DLL 호출, 처리본 저장과 파일명 기록, 클라이언트의 사진 표시까지 제가 구현했습니다.</p>
+                    </div>
+                  </div>
+                </details>
+              </article>
+              <article class="project">
+                <p class="meta">불법주정차 단속 솔루션 · C# / WinForms / OpenCV / PostgreSQL</p>
+                <h4>OpenCV를 활용한 단속 사진 모자이크 편집</h4>
+                <p class="lede">WinForms 화면에 띄운 단속 사진에서 사용자가 가릴 영역을 직접 지정하고, 편집한 내용을 나중에 다시 불러올 수 있는 기능을 개발했습니다.</p>
+                <details>
+                  <summary>구현 상세</summary>
+                  <div class="project-body">
+                    <div class="detail">
+                      <strong>마우스로 모자이크 영역 지정</strong>
+                      <p>사진 위를 마우스로 드래그하면 지정한 영역에 OpenCV로 모자이크를 적용했습니다. 한 사진에 모자이크를 여러 개 만들고, 편집 중에 생성한 영역을 삭제할 수 있도록 구현했습니다.</p>
+                    </div>
+                    <div class="detail">
+                      <strong>모자이크 좌표와 크기 저장</strong>
+                      <p>각 모자이크의 좌표와 크기를 DB에 저장했습니다. 사진을 다시 열 때 저장된 영역 정보를 불러와, 이전에 지정한 모자이크를 사진 위에 다시 표시하도록 구현했습니다.</p>
+                    </div>
+                  </div>
+                </details>
+              </article>
+            </div>
+          </li>
+          <li class="company">
+            <div class="company-heading">
+              <p class="meta"><time datetime="2025-10">2025.10</time> 입사</p>
+              <h3>엠디소프트</h3>
+              <p class="lede">C# WPF 키오스크·안내 화면 개발 및 장비 연동</p>
+            </div>
+            <div class="project-grid">
+              <article class="project">
+                <p class="meta">배리어프리 키오스크 · C# / WPF</p>
+                <h4 id="kiosk-accessibility">버튼 입력을 직접 확인해 키오스크 접근성 기능 구현</h4>
+                <p class="lede">기존 WPF 병원 키오스크에 고대비 화면과 USB 링크패드 조작, Windows 내레이터 음성 안내를 추가했습니다. 접근성 기능을 구현하면서 기존 키오스크의 동작 기준과 장비 입력도 함께 확인해야 했습니다.</p>
+                <details>
+                  <summary>구현 상세</summary>
+                  <div class="project-body">
+                    <div class="detail">
+                      <strong>기존 프로그램의 동작 기준 확인</strong>
+                      <p>기존 프로그램을 분석하면서 새 기능 개발과 오류 수정을 병행했습니다. 일부 동작은 정상인지 수정이 필요한지 판단하기 어려웠습니다. 제가 파악한 현재 동작, 수정 방향, 구현 방법을 문서로 정리하고 상사에게 확인받으며 진행했습니다. 개발을 마친 뒤에는 기능 추가와 오류 수정도 맡았습니다.</p>
+                    </div>
+                    <div class="detail">
+                      <strong>문서 없이 버튼별 키 입력 확인</strong>
+                      <p>USB 링크패드는 키보드와 같은 방식으로 입력을 보내는 장비였지만 버튼별 입력을 설명한 문서를 확보하지 못했습니다. 링크패드를 PC에 연결하고 버튼을 누를 때 들어오는 키를 화면에 표시하는 C# 프로그램을 만들었습니다. 이 도구로 실제 키 입력을 하나씩 확인하고, 각 입력을 WPF 키오스크에서 실행할 동작에 연결했습니다.</p>
+                      <p class="work-source"><a href="https://gitlab.com/mdsoft_utils/keydown" target="_blank" rel="noopener noreferrer">KeyDown · GitLab</a> (접근 권한 필요)</p>
+                    </div>
+                    <div class="detail">
+                      <strong>Windows 내레이터 음성 안내</strong>
+                      <p><code>AutomationProperties.SetName</code>으로 안내 문구를 지정하고 Windows UI Automation의 <code>LiveRegionChanged</code> 이벤트를 발생시켜, Windows 내레이터가 해당 문구를 읽도록 구현했습니다. 음성 안내 동작을 디버깅할 때 기록된 로그를 바로 확인할 수 있는 도구도 만들었습니다.</p>
+                      <p class="work-source"><a href="https://gitlab.com/mdsoft_utils/logreader" target="_blank" rel="noopener noreferrer">LogReader · GitLab</a> (접근 권한 필요)</p>
+                    </div>
+                  </div>
+                </details>
+              </article>
+              <article class="project">
+                <p class="meta">병원 대기자 안내 스크린 · C# / WPF / WebView2 / MSSQL</p>
+                <h4>병원 대기자 화면에서 바뀐 목록만 갱신</h4>
+                <p class="lede">병원 대기자 안내 화면을 WPF 앱의 WebView2에 띄우고, MSSQL에서 조회한 정보를 JavaScript로 전달했습니다. 데이터가 바뀌면 관련 화면 영역에 반영되도록 WPF의 조회 로직부터 HTML의 목록 갱신까지 구현했습니다.</p>
+                <details>
+                  <summary>구현 상세</summary>
+                  <div class="project-body">
+                    <div class="detail">
+                      <strong>화면 모드에 맞춰 15초마다 조회</strong>
+                      <p>WPF의 <code>DispatcherTimer</code>로 15초마다 외래·검사실·수술실 모드에 해당하는 대기자 정보를 조회했습니다. 외래 모드에서는 저장 프로시저에서 가져온 정보를 진료실별로 묶고, 설정이 켜져 있으면 화면에 넘기기 전에 환자 이름을 마스킹했습니다.</p>
+                    </div>
+                    <div class="detail">
+                      <strong>WPF에서 WebView2의 HTML 화면으로 전달</strong>
+                      <p>진료실 카드 ID, 환자 목록, 예상 대기시간을 JSON으로 직렬화하고 WebView2의 <code>ExecuteScriptAsync</code>를 통해 JavaScript 갱신 함수에 전달했습니다. HTML 화면은 전달된 ID를 기준으로 데이터를 반영할 진료실 영역을 찾습니다.</p>
+                    </div>
+                    <div class="detail">
+                      <strong>진료실별 목록 비교</strong>
+                      <p>예상 대기시간과 상태 문구를 먼저 갱신하고, 이전 환자 목록과 새 목록을 비교해 달라진 영역의 목록만 다시 그렸습니다. 대기자가 모두 빠진 진료실에도 빈 목록을 전달해 기존 표시를 지웠습니다. DB의 변경은 다음 조회에서 반영되며 HTML 페이지는 열린 상태에서 필요한 부분만 갱신됩니다.</p>
+                    </div>
+                  </div>
+                </details>
+              </article>
+              <article class="project">
+                <p class="meta">병원 키오스크 · C# / WPF</p>
+                <h4 id="kiosk-printer">간편결제와 감열 프린터 연동</h4>
+                <details>
+                  <summary>구현 상세</summary>
+                  <div class="project-body">
+                    <div class="detail">
+                      <strong>바코드로 간편결제 수단 구분</strong>
+                      <p>코어링크와 스마트로의 결제 전문 명세를 확인하고, 키오스크가 읽은 바코드로 결제 수단을 구분하도록 구현했습니다. 기존 신용카드 결제에 사용하던 DLL을 활용해 간편결제에 필요한 구분값을 전문에 추가해 전달했습니다.</p>
+                    </div>
+                    <div class="detail">
+                      <strong>접수증 출력과 테스트 프로그램</strong>
+                      <p>키오스크 내장 감열 프린터에 접수증 양식을 출력하도록 구현했습니다. COM 포트와 통신 속도를 지정해 시리얼로 출력하는 방식과, 드라이버를 설치한 Windows 프린터로 출력하는 방식을 각각 지원했습니다. 두 출력 방식을 확인하는 테스트 프로그램을 직접 만들어 키오스크에 적용하기 전에 동작을 확인했습니다.</p>
+                    </div>
+                  </div>
+                </details>
+              </article>
+              <article class="project">
+                <p class="meta">검안 시스템 · C# / RS-232C / DB 인터페이스</p>
+                <h4>검안 장비 측정값 수신과 PACS 오더 연동</h4>
+                <details>
+                  <summary>구현 상세</summary>
+                  <div class="project-body">
+                    <div class="detail">
+                      <strong>검안 장비별 데이터 형식 처리</strong>
+                      <p>ARK·NCT 검안 장비를 USB를 통해 PC에 연결하고 C#의 <code>SerialPort</code>로 RS-232C 데이터를 수신했습니다. 장비별 인터페이스 문서에 맞춰 수신 데이터에서 필요한 항목을 파싱하고, 정리한 측정값을 DB에 저장했습니다.</p>
+                    </div>
+                    <div class="detail">
+                      <strong>PACS에 전달할 오더 기록</strong>
+                      <p>PACS 측이 요청한 구조에 맞춰 DB 인터페이스 테이블을 만들었습니다. 검안 오더가 발생하면 환자별·오더별 데이터를 해당 테이블에 기록하도록 구현했습니다.</p>
+                    </div>
+                  </div>
+                </details>
+              </article>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section repositories" id="repositories" aria-labelledby="repositories-title">
+      <div class="wrap">
+        <h2 id="repositories-title">개인 프로젝트</h2>
+        <div class="repository-grid">
+          <article class="repository-card repository-feature" aria-labelledby="mobile-kiosk-web">
+            <div>
+              <p class="meta">React · TypeScript · ASP.NET Core · MSSQL</p>
+              <h3 id="mobile-kiosk-web">MobileKiosk Web</h3>
+              <p class="lede">환자가 병원별 QR을 스캔해 모바일로 접수하는 웹 키오스크입니다. 중앙 API가 요양기관번호를 기준으로 환자 조회, 접수, 대기 순번 조회 요청을 해당 병원의 원내 에이전트로 전달합니다.</p>
+              <div class="repository-links">
+                <a href="https://github.com/simdonghyeon-dev/MobileKiosk_Web" target="_blank" rel="noopener noreferrer" aria-label="MobileKiosk Web GitHub 저장소">GitHub <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/simdonghyeon-dev/MobileKiosk_Web/blob/main/backend-dotnet/README.md#1-아키텍처-개요" target="_blank" rel="noopener noreferrer">아키텍처 문서 <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+            <figure class="architecture">
+              <figcaption>시스템 아키텍처</figcaption>
+              <ol class="architecture-flow" role="list">
+                <li><strong>원내 QR 화면 · 환자 스마트폰</strong><span>병원별 QR로 모바일 웹에 접속</span></li>
+                <li><strong>중앙 중계 API</strong><span>HTTPS 요청을 받아 요양기관번호로 라우팅</span></li>
+                <li><strong>병원 원내 에이전트</strong><span>중앙 API로 먼저 WebSocket 연결을 열고 요청을 처리</span></li>
+                <li><strong>병원 내부 MSSQL</strong><span>환자 조회, 접수 등록, 대기 순번 조회</span></li>
+              </ol>
+            </figure>
+          </article>
+          <article class="repository-card" aria-labelledby="thermal-receipt-printer">
+            <p class="meta">C# · WPF · ESC/POS</p>
+            <h3 id="thermal-receipt-printer">ThermalReceiptPrinter</h3>
+            <p class="lede">감열 프린터로 영수증을 출력하는 Windows 도구입니다. COM 포트와 Windows 프린터 드라이버를 모두 지원하며, 영수증 본문에 이미지, 바코드, QR 코드를 넣을 수 있습니다.</p>
+            <div class="repository-links">
+              <a href="https://github.com/simdonghyeon-dev/ThermalReceiptPrinter" target="_blank" rel="noopener noreferrer" aria-label="ThermalReceiptPrinter GitHub 저장소">GitHub <span aria-hidden="true">↗</span></a>
+              <a href="#kiosk-printer">실무 적용 사례</a>
+            </div>
+          </article>
+          <article class="repository-card" aria-labelledby="grid-print">
+            <p class="meta">React · TypeScript · jsPDF</p>
+            <h3 id="grid-print">GridPrint</h3>
+            <p class="lede">큰 이미지를 여러 장의 A4 용지로 나눠 인쇄하는 웹 도구입니다. 미리보기에서 분할선을 조정하고, 용지 방향과 여백, 페이지 간 겹침을 설정해 PDF를 내려받을 수 있습니다.</p>
+            <div class="repository-links">
+              <a href="https://github.com/simdonghyeon-dev/GridPrint" target="_blank" rel="noopener noreferrer" aria-label="GridPrint GitHub 저장소">GitHub <span aria-hidden="true">↗</span></a>
+              <a href="https://neatkithub.com/split-print" target="_blank" rel="noopener noreferrer">도구 실행 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="repository-card" aria-labelledby="img-squeeze">
+            <p class="meta">JavaScript · Canvas</p>
+            <h3 id="img-squeeze">ImgSqueeze</h3>
+            <p class="lede">브라우저에서 이미지를 압축하고 JPEG, PNG, WebP로 변환하는 도구입니다. 압축 전후의 이미지와 파일 크기를 비교한 뒤 결과를 내려받을 수 있습니다.</p>
+            <div class="repository-links">
+              <a href="https://github.com/simdonghyeon-dev/ImgSqueeze" target="_blank" rel="noopener noreferrer" aria-label="ImgSqueeze GitHub 저장소">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="repository-card" aria-labelledby="person-video-explorer">
+            <p class="meta">C# · WPF · OpenCvSharp · ONNX Runtime</p>
+            <h3 id="person-video-explorer">PersonVideoExplorer</h3>
+            <p class="lede">로컬 MP4에서 YOLOX로 사람을 감지하고 추적하는 Windows 앱입니다. 사람별 등장 구간을 표로 정리하고, 항목을 선택하면 해당 구간으로 이동해 재생합니다.</p>
+            <div class="repository-links">
+              <a href="https://github.com/simdonghyeon-dev/PersonVideoExplorer" target="_blank" rel="noopener noreferrer" aria-label="PersonVideoExplorer GitHub 저장소">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="repository-card" aria-labelledby="pdf-workbench">
+            <p class="meta">React · TypeScript · pdf-lib · PDF.js</p>
+            <h3 id="pdf-workbench">PDF Workbench</h3>
+            <p class="lede">여러 PDF에서 필요한 페이지만 골라 순서를 바꾸고 합치는 브라우저 도구입니다. 편집한 페이지는 PDF나 PNG·JPG 이미지로 내보낼 수 있습니다.</p>
+            <div class="repository-links">
+              <a href="https://github.com/simdonghyeon-dev/PDF-Wrokbench" target="_blank" rel="noopener noreferrer" aria-label="PDF Workbench GitHub 저장소">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="repository-card" aria-labelledby="exam-quiz">
+            <p class="meta">Java · Spring Boot · Thymeleaf</p>
+            <h3 id="exam-quiz">정보처리기사 CBT</h3>
+            <p class="lede">JSON으로 정리한 정보처리기사 문제를 연도와 회차별로 풀어보는 웹 앱입니다. 문제를 넘겨가며 답을 선택하고 정답과 해설을 확인할 수 있습니다.</p>
+            <div class="repository-links">
+              <a href="https://gitlab.com/idphilip11/Example" target="_blank" rel="noopener noreferrer" aria-label="정보처리기사 CBT GitLab 저장소">GitLab <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="repository-card" aria-labelledby="gemini-chat">
+            <p class="meta">C# · .NET MAUI · SQLite</p>
+            <h3 id="gemini-chat">Gemini 채팅 앱 프로토타입</h3>
+            <p class="lede">Android와 Windows용 채팅 UI를 구현한 프로젝트입니다. 예시 응답으로 메시지 흐름을 구성하고, 파일 선택과 SQLite 대화 기록 기능을 추가했습니다.</p>
+            <div class="repository-links">
+              <a href="https://gitlab.com/idphilip11/geminiapi" target="_blank" rel="noopener noreferrer" aria-label="Gemini 채팅 앱 프로토타입 GitLab 저장소">GitLab <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 id="contact-title">연락처</h2>
+        <dl class="contacts">
+          <div><dt>이메일</dt><dd><a href="mailto:idphilip22@naver.com">idphilip22@naver.com</a></dd></div>
+          <div><dt>블로그</dt><dd><a href="https://jaeiboogi.tistory.com">개발 블로그</a></dd></div>
+          <div><dt>GitHub</dt><dd><a href="https://github.com/simdonghyeon-dev">simdonghyeon-dev</a></dd></div>
+          <div><dt>GitLab</dt><dd><a href="https://gitlab.com/idphilip11">idphilip11</a></dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>심동현 · C# 개발 포트폴리오</span>
+      <a href="#top">맨 위로 <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>
